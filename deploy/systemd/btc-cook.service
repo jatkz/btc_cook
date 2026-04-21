@@ -1,0 +1,11 @@
+[Unit]
+Description=BTC Cook fetch and action alert cycle
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=__RUN_USER__
+WorkingDirectory=__PROJECT_DIR__
+ExecStart=__PROJECT_DIR__/run_btc_cook_cycle.sh
+Environment=PYTHONUNBUFFERED=1
